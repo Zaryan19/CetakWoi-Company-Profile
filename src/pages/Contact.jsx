@@ -1,298 +1,419 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, MessageSquare, ArrowUpRight, Send, Globe, CheckCircle2 } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { MapPin, Mail, Clock, MessageCircle, Send, CheckCircle2, AlertCircle, AtSign, Phone, RotateCcw } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_CATEGORIES } from '../constants/navigation';
 import { generateWaLink } from '../utils/whatsapp';
 
-/**
- * Contact Us Page — Light Editorial Theme & Plain Language
- * Features office details, Google Maps embed, and an Interactive WhatsApp Inquiry Builder.
- */
-export const Contact = () => {
-  const shouldReduceMotion = useReducedMotion();
+const INITIAL_FORM = {
+  companyName: '',
+  productType: 'Packaging & Label',
+  quantity: '',
+  deadline: '',
+  specs: '',
+};
 
-  // WhatsApp Inquiry Builder State
-  const [inquiry, setInquiry] = useState({
-    companyName: '',
-    productType: 'Dus & Kemasan Produk',
-    quantity: '',
-    specs: '',
-    deadline: '',
-  });
+export const Contact = () => {
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [status, setStatus] = useState('idle'); // idle | loading | error | success
+  const [errors, setErrors] = useState({});
+  const [lastWaUrl, setLastWaUrl] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setInquiry((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (status === 'error') {
+      setStatus('idle');
+    }
   };
 
-  // Build live WhatsApp formatted text
-  const buildFormattedMessage = () => {
-    const company = inquiry.companyName.trim() || '[Nama Perusahaan / Brand Anda]';
-    const product = inquiry.productType || '[Pilihan Produk]';
-    const qty = inquiry.quantity.trim() || '[Jumlah Pesanan]';
-    const specs = inquiry.specs.trim() || '[Catatan / Ukuran]';
-    const deadline = inquiry.deadline.trim() || '[Tanggal / Kapan Selesai]';
+  const buildFormattedMessage = (data) => {
+    const sender = data.companyName.trim() || 'Calon Pelanggan';
+    const qty = data.quantity.trim() || 'Belum ditentukan';
+    const deadline = data.deadline.trim() || 'Fleksibel';
+    const specs = data.specs.trim() || 'Belum ada catatan tambahan';
 
-    return `Halo PrintingGo, saya dari *${company}*.\n\nSaya ingin menanyakan estimasi biaya dan ketersediaan untuk cetak:\n📦 *Jenis Produk:* ${product}\n🔢 *Perkiraan Jumlah:* ${qty}\n📋 *Catatan / Ukuran:* ${specs}\n📅 *Target Selesai:* ${deadline}\n\nMohon bantu informasikan rekomendasi bahan terbaik dan estimasi harganya. Terima kasih.`;
+    return `Halo Admin ${COMPANY_INFO.name}, saya ${sender}.\n\nSaya ingin minta hitungan harga cetak:\n- Produk: ${data.productType}\n- Perkiraan jumlah: ${qty}\n- Target selesai: ${deadline}\n- Catatan / spesifikasi: ${specs}\n\nMohon dibantu cek bahan dan estimasi harganya. Terima kasih.`;
   };
 
-  const handleSendWhatsApp = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const finalMessage = buildFormattedMessage();
-    const waUrl = generateWaLink(finalMessage);
-    window.open(waUrl, '_blank', 'noopener noreferrer');
+    if (status === 'loading') return;
+
+    const nextErrors = {};
+    if (!form.companyName.trim()) {
+      nextErrors.companyName = 'Isi nama kamu atau nama usaha terlebih dahulu.';
+    }
+    if (!form.quantity.trim()) {
+      nextErrors.quantity = 'Cantumkan perkiraan jumlah pesanan (contoh: 500 pcs atau 2 m²).';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setStatus('error');
+      return;
+    }
+
+    setErrors({});
+    setStatus('loading');
+
+    const waUrl = generateWaLink(buildFormattedMessage(form));
+    setLastWaUrl(waUrl);
+
+    // Short tactile transition so loading state is clear & prevents double-submit
+    window.setTimeout(() => {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setStatus('success');
+    }, 300);
   };
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setErrors({});
+    setStatus('idle');
+    setLastWaUrl('');
+  };
+
+  const directWaUrl = generateWaLink(
+    `Halo Admin ${COMPANY_INFO.name}, saya ingin konsultasi kebutuhan cetak.`
+  );
+
+  const isFormEmpty =
+    !form.companyName.trim() && !form.quantity.trim() && !form.deadline.trim() && !form.specs.trim();
 
   return (
-    <div className="w-full bg-white text-[#1A1A1A]">
-      
-      {/* 1. Page Hero */}
-      <section className="pt-16 pb-14 sm:pt-20 sm:pb-16 lg:pt-28 lg:pb-24 border-b border-[#E4E4E7]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl space-y-5 sm:space-y-6"
-          >
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#52525B] block">
-              / HUBUNGI KAMI
-            </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1A1A1A] break-words">
-              Konsultasikan Rencana Cetak Anda Sekarang.
-            </h1>
-            <p className="text-sm sm:text-base lg:text-lg font-light text-[#52525B] leading-relaxed max-w-2xl">
-              Punya ide, pertanyaan bahan, atau butuh hitungan biaya cepat? Tim teknis kami siap membantu Anda dengan ramah dan solutif.
+    <div className="w-full bg-white text-[#334155]">
+
+      {/* 1. Compact Navy Hero */}
+      <section className="bg-[#0F172A] text-white border-b border-[#1E293B] py-10 sm:py-12 lg:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">
+              KONTAK &amp; PERMINTAAN HARGA
             </p>
-          </motion.div>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold tracking-[-0.025em] leading-[1.12] text-white">
+              Kirim spesifikasi cetakmu, kami bantu hitungkan harganya.
+            </h1>
+            <p className="text-sm sm:text-[15px] text-[#CBD5E1] leading-relaxed">
+              Bisa langsung chat admin lewat WhatsApp, isi formulir permintaan harga di bawah, atau datang ke workshop Pulogadung untuk melihat contoh bahan.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* 2. Interactive WhatsApp Inquiry Builder */}
-      <section className="py-16 sm:py-20 lg:py-28 border-b border-[#E4E4E7] bg-[#F4F4F5]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          
-          <div className="max-w-3xl mb-10 sm:mb-12">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#114576] block mb-2 font-semibold">
-              KIRIM PERMINTAAN HARGA CEPAT
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#1A1A1A]">
-              WhatsApp Inquiry Builder
-            </h2>
-            <p className="text-xs sm:text-sm font-light text-[#52525B] mt-2 leading-relaxed">
-              Isi data di bawah ini, dan sistem kami akan otomatis menyusun draf pesan WhatsApp yang rapi untuk dikirimkan langsung ke tim sales teknis kami.
-            </p>
-          </div>
+      {/* 2. Inquiry Form + Fast-Track WhatsApp & Workshop Details */}
+      <section className="bg-[#F8FAFC] border-b border-[#E2E8F0] py-10 lg:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            {/* Form Inputs (7 Cols) */}
-            <form
-              onSubmit={handleSendWhatsApp}
-              className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-[4px] p-5 sm:p-8 space-y-5 sm:space-y-6"
-            >
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-wider text-[#1A1A1A] block font-medium">
-                  Nama Perusahaan / Brand Anda
-                </label>
-                <input
-                  type="text"
-                  name="companyName"
-                  value={inquiry.companyName}
-                  onChange={handleChange}
-                  placeholder="Contoh: Kopi Nusantara / PT Maju Makmur"
-                  className="w-full bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] px-4 py-3 text-base text-[#1A1A1A] placeholder-[#52525B]/50 focus:outline-none focus:border-[#1A1A1A] transition-colors"
-                />
-              </div>
+            {/* Left 7 Cols: Quote Form (All 4 Async States: empty, error, loading, success) */}
+            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[6px] p-5 sm:p-6">
+              {status === 'success' ? (
+                <div className="py-6 space-y-5" role="status" aria-live="polite">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <h2 className="text-lg font-bold text-[#0F172A]">
+                        Draf permintaan harga siap di WhatsApp
+                      </h2>
+                      <p className="text-sm text-[#334155] leading-relaxed">
+                        Tab WhatsApp dengan detail pesananmu sudah dibuka. Jika belum terbuka otomatis, klik tombol di bawah untuk melanjutkan chat ke admin {COMPANY_INFO.name}.
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#1A1A1A] block font-medium">
-                    Jenis Produk yang Dibutuhkan
-                  </label>
-                  <select
-                    name="productType"
-                    value={inquiry.productType}
-                    onChange={handleChange}
-                    className="w-full bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] px-4 py-3 text-base text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-4 text-xs font-mono text-[#0F172A] whitespace-pre-wrap leading-relaxed">
+                    {buildFormattedMessage(form)}
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <a
+                      href={lastWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white text-sm font-semibold rounded-[6px] transition-[background-color,transform] duration-150"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Buka WhatsApp Lagi</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="inline-flex items-center justify-center gap-2 h-11 px-4 bg-white text-[#0F172A] text-sm font-medium rounded-[6px] border border-[#E2E8F0] hover:border-[#0F172A] transition-colors"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Kirim Permintaan Lain</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="space-y-1 border-b border-[#E2E8F0] pb-4">
+                    <h2 className="text-lg font-bold text-[#0F172A]">
+                      Form Permintaan Harga
+                    </h2>
+                    <p className="text-xs sm:text-[13px] text-[#64748B]">
+                      Isi detail singkat di bawah, nanti pesan otomatis tersusun rapi untuk dikirim ke WhatsApp admin.
+                    </p>
+                  </div>
+
+                  {/* Error Banner */}
+                  {status === 'error' && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-[6px] bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-800"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                      <span>Mohon lengkapi kolom wajib yang ditandai merah di bawah sebelum mengirim.</span>
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="companyName" className="text-xs font-semibold text-[#0F172A] block">
+                      Nama / Nama Usaha <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="companyName"
+                      type="text"
+                      name="companyName"
+                      value={form.companyName}
+                      onChange={handleChange}
+                      placeholder="Nama kamu atau nama usaha"
+                      aria-invalid={Boolean(errors.companyName)}
+                      className={`w-full h-11 bg-[#F8FAFC] border rounded-[6px] px-3.5 text-base text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:bg-white transition-colors ${
+                        errors.companyName
+                          ? 'border-red-500 focus:border-red-600'
+                          : 'border-[#E2E8F0] focus:border-[#0F172A]'
+                      }`}
+                    />
+                    {errors.companyName && (
+                      <p className="text-xs text-red-600">{errors.companyName}</p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="productType" className="text-xs font-semibold text-[#0F172A] block">
+                        Kategori Produk
+                      </label>
+                      <select
+                        id="productType"
+                        name="productType"
+                        value={form.productType}
+                        onChange={handleChange}
+                        className="w-full h-11 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3.5 text-base text-[#0F172A] focus:outline-none focus:bg-white focus:border-[#0F172A] transition-colors"
+                      >
+                        {SERVICE_CATEGORIES.map((cat) => (
+                          <option key={cat.id} value={cat.name}>
+                            {cat.name}
+                          </option>
+                        ))}
+                        <option value="Produk Khusus / Lainnya">Produk Khusus / Lainnya</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="quantity" className="text-xs font-semibold text-[#0F172A] block">
+                        Perkiraan Jumlah <span className="text-red-600">*</span>
+                      </label>
+                      <input
+                        id="quantity"
+                        type="text"
+                        name="quantity"
+                        value={form.quantity}
+                        onChange={handleChange}
+                        placeholder="Contoh: 500 pcs / 2 m²"
+                        aria-invalid={Boolean(errors.quantity)}
+                        className={`w-full h-11 bg-[#F8FAFC] border rounded-[6px] px-3.5 text-base text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:bg-white transition-colors ${
+                          errors.quantity
+                            ? 'border-red-500 focus:border-red-600'
+                            : 'border-[#E2E8F0] focus:border-[#0F172A]'
+                        }`}
+                      />
+                      {errors.quantity && (
+                        <p className="text-xs text-red-600">{errors.quantity}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="deadline" className="text-xs font-semibold text-[#0F172A] block">
+                      Target Tanggal Selesai (Opsional)
+                    </label>
+                    <input
+                      id="deadline"
+                      type="text"
+                      name="deadline"
+                      value={form.deadline}
+                      onChange={handleChange}
+                      placeholder="Contoh: 15 Mei / minggu depan"
+                      className="w-full h-11 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3.5 text-base text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#0F172A] transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="specs" className="text-xs font-semibold text-[#0F172A] block">
+                      Catatan Spesifikasi (Ukuran, Bahan, Finishing)
+                    </label>
+                    <textarea
+                      id="specs"
+                      name="specs"
+                      rows={3}
+                      value={form.specs}
+                      onChange={handleChange}
+                      placeholder="Contoh: Ukuran 18x12x6 cm, Ivory 300 gsm laminasi doff, sudah ada file PDF"
+                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3.5 py-2.5 text-base text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#0F172A] transition-colors resize-none"
+                    />
+                  </div>
+
+                  {/* Empty/Live Helper State */}
+                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] p-3.5 text-xs text-[#64748B]">
+                    {isFormEmpty ? (
+                      <span>
+                        Belum yakin soal bahan atau ukuran? Isi nama dan perkiraan jumlah dulu, detail lainnya bisa didiskusikan langsung di WhatsApp.
+                      </span>
+                    ) : (
+                      <div className="space-y-1">
+                        <span className="font-semibold text-[#0F172A] block">Pratinjau pesan:</span>
+                        <p className="font-mono text-[11px] text-[#334155] whitespace-pre-line">
+                          {buildFormattedMessage(form)}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="w-full h-11 bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] text-white text-sm font-semibold rounded-[6px] transition-[background-color,transform,opacity] duration-150 inline-flex items-center justify-center gap-2"
                   >
-                    {SERVICE_CATEGORIES.map((cat) => (
-                      <option key={cat.id} value={cat.name}>
-                        {cat.name}
-                      </option>
-                    ))}
-                    <option value="Pesanan Khusus / Lainnya">Pesanan Khusus / Lainnya</option>
-                  </select>
+                    <Send className="w-4 h-4" />
+                    <span>
+                      {status === 'loading'
+                        ? 'Menyiapkan pesan WhatsApp...'
+                        : 'Kirim Permintaan Harga via WhatsApp'}
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Right 5 Cols: Fast-Track WhatsApp Card + Workshop Info */}
+            <div className="lg:col-span-5 space-y-5">
+
+              {/* Fast-Track WhatsApp Admin Card */}
+              <div className="bg-[#0F172A] text-white rounded-[6px] border border-[#1E293B] p-5 space-y-4">
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                    Respon Cepat Admin
+                  </span>
+                  <h2 className="text-lg font-bold text-white">
+                    Mau langsung kirim file lewat WhatsApp?
+                  </h2>
+                  <p className="text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed">
+                    Kalau desainmu sudah siap dalam format PDF, AI, CDR, atau JPG resolusi tinggi, langsung chat admin untuk cek file dan hitungan harga.
+                  </p>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#1A1A1A] block font-medium">
-                    Perkiraan Jumlah Pesanan
-                  </label>
-                  <input
-                    type="text"
-                    name="quantity"
-                    value={inquiry.quantity}
-                    onChange={handleChange}
-                    placeholder="Contoh: 1.000 dus / 50 meter"
-                    className="w-full bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] px-4 py-3 text-base text-[#1A1A1A] placeholder-[#52525B]/50 focus:outline-none focus:border-[#1A1A1A] transition-colors"
-                  />
+                <div className="pt-2 border-t border-white/10 space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-mono font-semibold text-white">
+                    <Phone className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                    <span>{COMPANY_INFO.whatsappDisplay}</span>
+                  </div>
+                  <a
+                    href={directWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white text-sm font-semibold rounded-[6px] transition-[background-color,transform] duration-150"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Chat Admin Sekarang</span>
+                  </a>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-wider text-[#1A1A1A] block font-medium">
-                  Catatan Tambahan (Ukuran / Bahan / Permintaan Khusus)
-                </label>
-                <textarea
-                  name="specs"
-                  rows={3}
-                  value={inquiry.specs}
-                  onChange={handleChange}
-                  placeholder="Contoh: Ukuran 20x10 cm, bahan kraft coklat tahan minyak, ada logo warna emas di tutupnya"
-                  className="w-full bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] px-4 py-3 text-base text-[#1A1A1A] placeholder-[#52525B]/50 focus:outline-none focus:border-[#1A1A1A] transition-colors resize-none"
-                />
+              {/* Workshop Info Card */}
+              <div className="bg-white border border-[#E2E8F0] rounded-[6px] p-5 space-y-4 text-xs sm:text-[13px]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] pb-2.5 border-b border-[#E2E8F0]">
+                  Workshop &amp; Kontak Lainnya
+                </h3>
+
+                <div className="space-y-3.5 text-[#334155]">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#0F172A] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <strong className="block text-[#0F172A] font-semibold">Alamat Workshop</strong>
+                      <span>{COMPANY_INFO.address}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <Clock className="w-4 h-4 text-[#0F172A] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <strong className="block text-[#0F172A] font-semibold">Jam Operasional</strong>
+                      <span>{COMPANY_INFO.workingHours}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <Mail className="w-4 h-4 text-[#0F172A] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <strong className="block text-[#0F172A] font-semibold">Email Penawaran</strong>
+                      <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#0F172A] hover:underline">
+                        {COMPANY_INFO.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <AtSign className="w-4 h-4 text-[#0F172A] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <strong className="block text-[#0F172A] font-semibold">Instagram</strong>
+                      <span>{COMPANY_INFO.instagram}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase tracking-wider text-[#1A1A1A] block font-medium">
-                  Target Tanggal Mau Dipakai
-                </label>
-                <input
-                  type="text"
-                  name="deadline"
-                  value={inquiry.deadline}
-                  onChange={handleChange}
-                  placeholder="Contoh: 25 Desember 2026 / Butuh cepat"
-                  className="w-full bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] px-4 py-3 text-base text-[#1A1A1A] placeholder-[#52525B]/50 focus:outline-none focus:border-[#1A1A1A] transition-colors"
-                />
-              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <button
-                type="submit"
-                className="w-full min-h-[48px] py-4 bg-[#1A1A1A] text-white text-sm font-semibold rounded-[4px] hover:bg-black active:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
-              >
-                <Send className="w-4 h-4 text-emerald-400" />
-                <span>Kirim Pesan ke WhatsApp Sales PrintingGo</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </form>
-
-            {/* Live Preview Box (5 Cols) */}
-            <div className="lg:col-span-5 bg-white border border-[#E4E4E7] rounded-[4px] p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#52525B] font-medium">
-                  TAMPILAN PESAN WHATSAPP ANDA:
-                </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Preview
-                </span>
-              </div>
-
-              <div className="p-4 bg-[#F4F4F5] rounded-[4px] border border-[#E4E4E7] text-xs font-mono text-[#1A1A1A] whitespace-pre-wrap leading-relaxed min-h-[220px]">
-                {buildFormattedMessage()}
-              </div>
-
-              <p className="text-[11px] font-mono text-[#52525B]">
-                * Ketika Anda menekan tombol kirim di atas, aplikasi WhatsApp Anda akan terbuka secara otomatis dengan teks yang telah terisi rapi.
+      {/* 3. Workshop Location Map */}
+      <section aria-labelledby="map-heading" className="bg-white py-10 lg:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 id="map-heading" className="text-lg sm:text-xl font-bold text-[#0F172A]">
+                Lokasi Workshop Pulogadung
+              </h2>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                Kunjungan cek bahan atau ambil pesanan bisa dilakukan di jam operasional.
               </p>
             </div>
-
+            <span className="text-xs font-mono text-[#64748B]">
+              {COMPANY_INFO.city} · {COMPANY_INFO.operatingArea}
+            </span>
           </div>
 
-        </div>
-      </section>
-
-      {/* 3. Office Details & Map */}
-      <section className="py-16 sm:py-20 lg:py-28 border-b border-[#E4E4E7]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            
-            {/* Info Cards (5 Cols) */}
-            <div className="lg:col-span-5 space-y-8">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#52525B] block mb-2">
-                  / LOKASI &amp; KONTAK
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
-                  Kantor &amp; Pabrik Produksi
-                </h2>
-                <p className="text-sm font-light text-[#52525B] mt-2">
-                  Pintu kami selalu terbuka bagi Anda yang ingin berkonsultasi langsung atau melihat contoh sampel cetak fisik.
-                </p>
-              </div>
-
-              <div className="space-y-5 text-sm font-light text-[#52525B] border-t border-[#E4E4E7] pt-6">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#1A1A1A] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#1A1A1A] font-semibold mb-0.5">Alamat Pabrik</strong>
-                    <span>{COMPANY_INFO.address}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#1A1A1A] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#1A1A1A] font-semibold mb-0.5">Telepon Kantor</strong>
-                    <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-[#1A1A1A] transition-colors">
-                      {COMPANY_INFO.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#1A1A1A] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#1A1A1A] font-semibold mb-0.5">Email Penawaran Resmi</strong>
-                    <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#1A1A1A] transition-colors">
-                      {COMPANY_INFO.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#1A1A1A] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#1A1A1A] font-semibold mb-0.5">Jam Operasional</strong>
-                    <span>{COMPANY_INFO.workingHours}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Globe className="w-5 h-5 text-[#1A1A1A] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#1A1A1A] font-semibold mb-0.5">Jangkauan Pengiriman</strong>
-                    <span>{COMPANY_INFO.operatingArea}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Embedded Google Map (7 Cols) */}
-            <div className="lg:col-span-7 bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] p-4 flex flex-col justify-between">
-              <div className="w-full h-[400px] rounded-[4px] overflow-hidden border border-[#E4E4E7]">
-                <iframe
-                  title="Peta Lokasi Pabrik PrintingGo di Kawasan Industri Pulogadung"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.819326265007!2d106.90226315!3d-6.1969246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4bce22896bb%3A0xa646274b7cb60086!2sPulogadung%20Industrial%20Estate!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-              <div className="mt-3 flex items-center justify-between text-xs font-mono text-[#52525B]">
-                <span>PABRIK PRINTINGGO — KAWASAN INDUSTRI PULOGADUNG</span>
-                <span>JAKARTA TIMUR</span>
-              </div>
-            </div>
-
+          <div className="border border-[#E2E8F0] rounded-[6px] overflow-hidden bg-[#F8FAFC] h-[340px] sm:h-[380px]">
+            <iframe
+              title={`Peta Lokasi Workshop ${COMPANY_INFO.name} di Kawasan Industri Pulogadung`}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.819326265007!2d106.90226315!3d-6.1969246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4bce22896bb%3A0xa646274b7cb60086!2sPulogadung%20Industrial%20Estate!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
-
         </div>
       </section>
 

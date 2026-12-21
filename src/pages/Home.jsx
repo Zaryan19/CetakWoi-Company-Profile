@@ -1,23 +1,25 @@
 import React from 'react';
 import HeroSection from '../components/home/HeroSection';
-import CredibilitySection from '../components/home/CredibilitySection';
-import ServicesOverviewSection from '../components/home/ServicesOverviewSection';
-import WhyChooseSection from '../components/home/WhyChooseSection';
-import ProcessSection from '../components/home/ProcessSection';
+import CategoriesSection from '../components/home/CategoriesSection';
+import FeaturedProductsSection from '../components/home/FeaturedProductsSection';
+import WhyHereSection from '../components/home/WhyHereSection';
 import PortfolioSection from '../components/home/PortfolioSection';
-import CapabilitiesSection from '../components/home/CapabilitiesSection';
-import CtaSection from '../components/home/CtaSection';
+import OrderProcessSection from '../components/home/OrderProcessSection';
+import TestimonialsSection from '../components/home/TestimonialsSection';
+import FaqSection from '../components/home/FaqSection';
+import ClosingWorkshopCta from '../components/home/ClosingWorkshopCta';
 
 export const Home = () => (
-  <div className="w-full bg-white text-[#1A1A1A]">
+  <div className="w-full bg-white text-[#334155]">
     <HeroSection />
-    <CredibilitySection />
-    <ServicesOverviewSection />
-    <WhyChooseSection />
-    <ProcessSection />
+    <CategoriesSection />
+    <FeaturedProductsSection />
+    <WhyHereSection />
     <PortfolioSection />
-    <CapabilitiesSection />
-    <CtaSection />
+    <OrderProcessSection />
+    <TestimonialsSection />
+    <FaqSection />
+    <ClosingWorkshopCta />
   </div>
 );
 

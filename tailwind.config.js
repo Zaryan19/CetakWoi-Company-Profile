@@ -7,53 +7,57 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["'Plus Jakarta Sans'", "'Inter'", "sans-serif"],
-        editorial: ["'Cormorant Garamond'", "'Playfair Display'", "serif"],
+        sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+        editorial: ["'Cormorant Garamond'", "Georgia", "serif"],
       },
       colors: {
+        brand: {
+          navy: "#0F172A",       // 30% Brand Identity
+          "navy-soft": "#1E293B",
+          orange: "#F97316",     // 10% Primary CTA Accent ONLY
+          "orange-hover": "#EA580C",
+        },
         primary: {
-          DEFAULT: "#1A1A1A", // Ink Black for text and primary controls
-          60: "#1A1A1A",
-          70: "#27272A",
+          DEFAULT: "#0F172A",
+          60: "#0F172A",
+          70: "#1E293B",
         },
         secondary: {
-          DEFAULT: "#FFFFFF", // Crisp White
+          DEFAULT: "#FFFFFF",
         },
         tertiary: {
-          DEFAULT: "#114576", // Deep corporate blue accent
+          DEFAULT: "#F97316",
         },
         neutral: {
-          DEFAULT: "#E4E4E7", // Zinc 200 hairline borders
-          border: "#E4E4E7",
-          muted: "#52525B",  // Zinc 600 readable muted text
+          DEFAULT: "#E2E8F0",    // Slate 200 hairline border
+          border: "#E2E8F0",
+          muted: "#64748B",      // Slate 500 meta text
         },
         surface: {
-          DEFAULT: "#FFFFFF", // White paper canvas
-          2: "#F4F4F5",       // Zinc 100 hover / containers
-          3: "#E4E4E7",       // Zinc 200 borders / dividers
+          DEFAULT: "#FFFFFF",    // 60% Dominant white
+          2: "#F8FAFC",          // 60% Soft offset slate
+          3: "#E2E8F0",
         },
         "on-surface": {
-          DEFAULT: "#1A1A1A",
-          muted: "#52525B",
+          DEFAULT: "#0F172A",
+          body: "#334155",       // Slate 700 paragraph copy
+          muted: "#64748B",
         },
-        "muted-text": "#52525B",
+        "muted-text": "#64748B",
         error: {
           DEFAULT: "#D92D20",
-        },
-        accent: {
-          blue: "#114576",
         },
       },
       borderRadius: {
         none: "0px",
         sm: "4px",
-        md: "4px",
+        md: "6px",
         lg: "8px",
         xl: "8px",
         full: "9999px",
       },
       maxWidth: {
-        container: "1440px",
+        container: "1152px",
       },
     },
   },

@@ -6,7 +6,7 @@
  * @returns {string} Fully formatted wa.me URL
  */
 export const generateWaLink = (customMessage = '') => {
-  const defaultPhone = '6281234567890';
+  const defaultPhone = '6281288402190';
   const rawNumber = import.meta.env.VITE_WHATSAPP_NUMBER || defaultPhone;
   // Strip non-numeric characters just in case
   const cleanNumber = String(rawNumber).replace(/\D/g, '');

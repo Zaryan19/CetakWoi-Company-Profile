@@ -1,29 +1,25 @@
 /**
- * CetakWoi Brand Color Palette — Light Editorial Theme
- * Crisp white paper (#FFFFFF) + Deep ink black (#1A1A1A) + Hairline dividers (#E4E4E7)
+ * PrintingGo Brand Color Palette — 60-30-10 B2B Corporate & Offset System
+ * 60% Dominant: #FFFFFF / #F8FAFC | 30% Brand Navy: #0F172A | 10% CTA Accent: #F97316
  */
 export const COLORS = {
-  primary: '#1A1A1A',     // Ink Black (main text & primary buttons)
-  secondary: '#FFFFFF',   // Pure White
-  tertiary: '#114576',    // Deep Corporate Navy Blue
-  neutral: {
-    DEFAULT: '#E4E4E7',   // Zinc 200 hairline border
-    border: '#E4E4E7',
-    muted: '#52525B',    // Zinc 600 readable secondary text
-    light: '#F4F4F5',    // Zinc 100
+  dominant: {
+    white: '#FFFFFF',
+    slate: '#F8FAFC',
+    border: '#E2E8F0',
   },
-  surface: {
-    DEFAULT: '#FFFFFF',   // Crisp White Canvas
-    elevated: '#F4F4F5',  // Subtle lifted container / hover state
-    card: '#F4F4F5',
-  },
-  onSurface: {
-    DEFAULT: '#1A1A1A',   // Ink Black
-    muted: '#52525B',    // Muted body text
+  brand: {
+    navy: '#0F172A',
+    navySoft: '#1E293B',
   },
   accent: {
-    navy: '#114576',
-    orange: '#EA580C',
+    orange: '#F97316',
+    orangeHover: '#EA580C',
+  },
+  text: {
+    heading: '#0F172A',
+    body: '#334155',
+    meta: '#64748B',
   },
   error: '#D92D20',
 };

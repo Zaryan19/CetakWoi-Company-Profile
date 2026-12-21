@@ -9,9 +9,9 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
-    color: #1a1a1a;
+    color: #0f172a;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -19,7 +19,7 @@
     margin: 0;
     min-height: 100dvh;
     background-color: #ffffff;
-    color: #1a1a1a;
+    color: #334155;
     touch-action: manipulation;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -36,37 +36,50 @@
   }
 }
 
-/* Guard hover-only visual shifts on touch devices */
-@media (hover: none) {
-  .hover-lift:hover {
-    transform: none;
+/* Tactile hover elevation only on devices with fine pointer hover */
+.card-interactive {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, box-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: #0f172a;
+    box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.22);
+  }
+
+  .card-interactive:hover .img-hover-zoom {
+    transform: scale(1.03);
   }
 }
 
-/* Hide horizontal scrollbar for mobile filter pills */
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.img-hover-zoom {
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Minimal hairline scrollbar for Light Editorial aesthetic */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e4e4e7;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4d4d8;
+  background: #94a3b8;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

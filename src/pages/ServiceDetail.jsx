@@ -1,33 +1,29 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock, Package, MessageCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowLeft, CheckCircle2, Clock, Package, MessageCircle } from 'lucide-react';
 import { SERVICES_DATA } from '../data/mockData';
+import { COMPANY_INFO } from '../constants/navigation';
 import { generateWaLink } from '../utils/whatsapp';
 
-/**
- * Service Detail Page — Light Editorial Theme & Plain Language
- * Deep-dive into a single service category with clear materials, uses, and direct consultation CTA.
- */
 export const ServiceDetail = () => {
   const { slug } = useParams();
   const service = SERVICES_DATA.find((s) => s.slug === slug);
 
   if (!service) {
     return (
-      <div className="w-full bg-white text-[#1A1A1A] py-32 text-center">
-        <div className="max-w-md mx-auto px-6 space-y-6">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#52525B]">404 ERROR</span>
-          <h1 className="text-3xl font-bold">Layanan Tidak Ditemukan</h1>
-          <p className="text-sm font-light text-[#52525B]">
-            Layanan yang Anda cari tidak tersedia atau alamat URL salah.
+      <div className="w-full bg-white text-[#0F172A] py-24 text-center">
+        <div className="max-w-md mx-auto px-4 space-y-5">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#64748B]">404</span>
+          <h1 className="text-2xl font-bold">Layanan Tidak Ditemukan</h1>
+          <p className="text-sm text-[#334155]">
+            Layanan yang kamu cari tidak tersedia atau tautan sudah berubah.
           </p>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#1A1A1A] text-white text-xs font-semibold rounded-[4px]"
+            className="inline-flex items-center gap-2 h-10 px-5 bg-[#0F172A] text-white text-xs font-semibold rounded-[6px]"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Kembali ke Semua Layanan</span>
+            <span>Kembali ke Daftar Layanan</span>
           </Link>
         </div>
       </div>
@@ -35,222 +31,157 @@ export const ServiceDetail = () => {
   }
 
   const quoteUrl = generateWaLink(
-    `Halo PrintingGo, saya membaca detail layanan ${service.title} di website. Saya ingin berkonsultasi mengenai spesifikasi, pilihan bahan, dan estimasi biaya cetak untuk usaha kami.`
+    `Halo ${COMPANY_INFO.name}, saya membaca detail layanan ${service.title} di website. Boleh bantu hitungkan harga dan rekomendasi bahannya?`
   );
 
   return (
-    <div className="w-full bg-white text-[#1A1A1A]">
-      
-      {/* 1. Breadcrumbs & Header */}
-      <section className="pt-14 pb-14 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-24 border-b border-[#E4E4E7]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs font-mono text-[#52525B] mb-6 sm:mb-8 overflow-x-auto whitespace-nowrap pb-1 scrollbar-none" aria-label="Breadcrumb">
-            <Link to="/" className="hover:text-[#1A1A1A] transition-colors shrink-0">Beranda</Link>
+    <div className="w-full bg-white text-[#334155]">
+
+      {/* 1. Navy Header & Breadcrumbs */}
+      <section className="bg-[#0F172A] text-white border-b border-[#1E293B] py-10 sm:py-12 lg:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <nav className="flex items-center gap-2 text-xs text-[#94A3B8] overflow-x-auto whitespace-nowrap scrollbar-none" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-[#1A1A1A] transition-colors shrink-0">Layanan</Link>
+            <Link to="/services" className="hover:text-white transition-colors">Services</Link>
             <span>/</span>
-            <span className="text-[#1A1A1A] font-semibold truncate">{service.title}</span>
+            <span className="text-white font-medium truncate">{service.title}</span>
           </nav>
 
-          <div className="max-w-4xl space-y-5 sm:space-y-6">
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#52525B] block">
-              / SPESIFIKASI LAYANAN
-            </span>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1A1A1A] break-words">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold tracking-[-0.025em] leading-[1.12] text-white">
               {service.title}
             </h1>
-
-            <p className="text-sm sm:text-base lg:text-lg font-light text-[#52525B] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-[15px] text-[#CBD5E1] leading-relaxed">
               {service.fullDescription}
             </p>
 
-            {/* Quick Metrics Bar */}
-            <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6 text-sm font-mono border-t border-[#E4E4E7]">
-              <div className="flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#114576] shrink-0" />
-                <span className="text-[#52525B]">Minimal Order:</span>
-                <span className="font-semibold text-[#1A1A1A]">{service.moq}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#114576] shrink-0" />
-                <span className="text-[#52525B]">Estimasi Waktu:</span>
-                <span className="font-semibold text-[#1A1A1A]">{service.leadTime}</span>
-              </div>
+            <div className="pt-3 border-t border-[#1E293B] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#CBD5E1]">
+              <span className="inline-flex items-center gap-2">
+                <Package className="w-4 h-4 text-[#94A3B8]" />
+                <span>Minimal order: <strong className="text-white">{service.moq}</strong></span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#94A3B8]" />
+                <span>Estimasi: <strong className="text-white">{service.leadTime}</strong></span>
+              </span>
             </div>
 
-            <div className="pt-2 sm:pt-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={quoteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#1A1A1A] text-white text-sm font-semibold rounded-[4px] hover:bg-black transition-colors min-h-[48px]"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white text-sm font-semibold rounded-[6px] transition-[background-color,transform] duration-150"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
-                <span>Konsultasikan Pesanan Ini via WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4" />
+                <span>Tanya Harga via WhatsApp</span>
               </a>
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-transparent text-white text-sm font-medium rounded-[6px] border border-white/25 hover:border-white hover:bg-white/10 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Semua Layanan</span>
+              </Link>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* 2. Detailed Specifications (Plain Language Grid) */}
-      <section className="py-16 sm:py-20 lg:py-28 border-b border-[#E4E4E7]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
-          
+      {/* 2. Detailed Specs */}
+      <section className="bg-white border-b border-[#E2E8F0] py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
           {/* Applications */}
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A] mb-6">
-              Penggunaan yang Paling Populer
+          <div className="space-y-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              Penggunaan yang paling sering dipesan
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {service.applications.map((app) => (
                 <div
                   key={app}
-                  className="p-5 bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] flex items-start gap-3"
+                  className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] flex items-start gap-2.5"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="text-sm font-light text-[#1A1A1A]">{app}</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#0F172A] shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-[#334155]">{app}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Materials & Size Options */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 pt-8 border-t border-[#E4E4E7]">
-            {/* Materials */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A]">
-                Pilihan Bahan Kertas &amp; Material
+          {/* Materials & Finishing */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t border-[#E2E8F0]">
+            <div className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+                Pilihan bahan &amp; material
               </h2>
-              <p className="text-xs font-mono text-[#52525B]">
-                Pilihan bahan kami jelaskan secara sederhana agar Anda tidak bingung memilih:
-              </p>
-              <ul className="space-y-3">
+              <ul className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-[6px] bg-white">
                 {service.materials.map((mat) => (
-                  <li
-                    key={mat}
-                    className="p-4 border border-[#E4E4E7] rounded-[4px] text-sm font-light text-[#1A1A1A] flex items-center justify-between"
-                  >
-                    <span>{mat}</span>
-                    <span className="text-xs font-mono text-[#52525B]">Bahan Resmi</span>
+                  <li key={mat} className="p-3.5 text-xs sm:text-sm text-[#334155]">
+                    {mat}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Finishing Options */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A]">
-                Pilihan Lapisan &amp; Sentuhan Akhir
+            <div className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+                Pilihan lapisan &amp; finishing
               </h2>
-              <p className="text-xs font-mono text-[#52525B]">
-                Bikin cetakan Anda terlihat semakin mewah dan tahan lama:
-              </p>
-              <ul className="space-y-3">
+              <ul className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-[6px] bg-white">
                 {service.finishingOptions.map((fin) => (
-                  <li
-                    key={fin}
-                    className="p-4 border border-[#E4E4E7] rounded-[4px] text-sm font-light text-[#1A1A1A] flex items-center justify-between"
-                  >
-                    <span>{fin}</span>
-                    <span className="text-xs font-mono text-[#114576]">Rapi &amp; Mewah</span>
+                  <li key={fin} className="p-3.5 text-xs sm:text-sm text-[#334155]">
+                    {fin}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Sizing & Custom shapes */}
-          <div className="p-8 bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] space-y-4">
-            <h2 className="text-xl font-bold text-[#1A1A1A]">
-              Pilihan Ukuran &amp; Bentuk Khusus
+          {/* Size Options */}
+          <div className="p-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
+              Pilihan ukuran &amp; bentuk custom
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm font-light text-[#52525B]">
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-[#334155]">
               {service.sizeOptions.map((sz) => (
                 <li key={sz} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] shrink-0 mt-2" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A] shrink-0 mt-1.5" />
                   <span>{sz}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Visual Showcase Gallery */}
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A] mb-6">
-              Contoh Hasil Produksi Kami
+          {/* Real Production Gallery */}
+          <div className="space-y-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              Contoh hasil produksi
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {(service.gallery || ['/images/14.png', '/images/15.png', '/images/16.png']).map((imgSrc, item) => (
-                <div
-                  key={item}
-                  className="group relative aspect-[4/3] bg-[#F4F4F5] border border-[#E4E4E7] rounded-[4px] overflow-hidden flex flex-col justify-between p-6 transition-colors hover:border-[#1A1A1A]"
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {(service.gallery || ['/images/14.png', '/images/15.png', '/images/16.png']).map((imgSrc, idx) => (
+                <figure
+                  key={imgSrc}
+                  className="border border-[#E2E8F0] rounded-[6px] overflow-hidden bg-[#F8FAFC]"
                 >
-                  <img
-                    src={imgSrc}
-                    alt={`Dokumentasi ${service.title} #${item + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/40 to-white/10 group-hover:via-white/30 transition-colors" />
-
-                  <div className="relative z-10 flex items-center justify-between text-xs font-mono text-[#1A1A1A]">
-                    <span className="font-semibold bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-[2px] border border-[#E4E4E7]">
-                      FOTO #{item + 1}
-                    </span>
-                    <span className="text-[10px] font-mono uppercase bg-white/90 px-2 py-0.5 rounded-[2px] text-[#52525B]">
-                      HASIL PRODUKSI
-                    </span>
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={imgSrc}
+                      alt={`Dokumentasi hasil produksi ${service.title} ${idx + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center"
+                    />
                   </div>
-
-                  <div className="relative z-10 pt-4">
-                    <p className="text-sm font-bold text-[#1A1A1A] drop-shadow-sm">{service.title}</p>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#52525B] mt-1">
-                      <span>Dokumentasi Nyata</span>
-                      <span className="text-emerald-700 font-semibold">Kualitas Terverifikasi ✓</span>
-                    </div>
-                  </div>
-                </div>
+                  <figcaption className="px-3.5 py-2 bg-white border-t border-[#E2E8F0] text-xs text-[#64748B]">
+                    {service.title} · Foto #{idx + 1}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* 3. Bottom Consultation Box */}
-      <section className="py-16 sm:py-20 lg:py-28 bg-[#F4F4F5]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 text-center max-w-3xl mx-auto space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
-            Ingin Memulai Pesanan {service.title}?
-          </h2>
-          <p className="text-sm sm:text-base font-light text-[#52525B]">
-            Hubungi kami sekarang untuk mendapatkan hitungan biaya yang transparan, konsultasi bahan, dan pembuatan contoh fisik sebelum produksi massal.
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-            <a
-              href={quoteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#1A1A1A] text-white text-sm font-semibold rounded-[4px] hover:bg-black transition-colors min-h-[48px]"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-400" />
-              <span>Tanya Harga &amp; Kirim File</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <Link
-              to="/services"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border border-[#E4E4E7] text-[#1A1A1A] text-sm font-medium rounded-[4px] hover:border-[#1A1A1A] transition-colors min-h-[48px]"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Kembali ke Semua Layanan</span>
-            </Link>
-          </div>
         </div>
       </section>
 
