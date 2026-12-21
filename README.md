@@ -1,115 +1,91 @@
-# CetakWoi — Design. Print. Deliver.
+# PrintinGo
 
-**CetakWoi** adalah website *Company Profile* korporat B2B modern yang dibangun untuk penyedia layanan percetakan komersial dan desain. Dirancang dengan estetika **Light Editorial** yang memiliki kontras tinggi, platform ini menonjolkan kapabilitas produksi massal, spesifikasi layanan yang terstruktur, studi kasus klien, dan integrasi *lead generation* yang mulus via WhatsApp Business.
+Multi-page B2B commercial printing company profile website built with React, Vite, and Tailwind CSS. Designed for business buyers, procurement teams, and UMKM owners to browse print categories, inspect specifications and starting prices, view completed print work, and request quotes via WhatsApp.
 
----
+## Pages & Core Features
 
-## Fitur Utama
+| Route | Page | Highlights |
+| --- | --- | --- |
+| `/` | **Home** | Navy hero with real workshop photography, 5 print need categories, 6 featured products with specs/MOQ/starting IDR prices, workshop QC highlights, 4 portfolio samples, 4-step WhatsApp order workflow, B2B/individual testimonials, interactive FAQ accordion, and closing workshop CTA. |
+| `/about` | **About Us** | Workshop overview, operational facts, origin story, 4 practical working standards (including 2×24h complaint guarantee), and offset/digital production capabilities. |
+| `/services` | **Services** | Category-filterable catalog (`?category=` synced with URL) covering Packaging & Label, Promosi Usaha, Kantor & Sekolah, Event & Display, and Undangan & Personal, plus print file guidelines and `/services/:slug` detail pages. |
+| `/projects` | **Our Projects** | Filterable portfolio grid with production specs (quantity, paper gsm, finishing, turnaround time) and `/projects/:slug` case study views. |
+| `/contact` | **Contact Us** | Fast-track WhatsApp Admin card, interactive quote form with validation/loading/success states (pre-fills WhatsApp message), workshop address, operating hours, and embedded map. |
 
-- **Light Editorial Design System:** Permukaan latar putih bersih (`#FFFFFF`), tipografi tinta hitam pekat (`#1A1A1A`), garis pemisah *hairline* yang halus (`#E4E4E7`), dan aksen biru korporat (`#114576`) tanpa *drop shadow* tebal atau elemen visual yang berlebihan.
-- **Purposeful Editorial Motion:** Transisi *scroll-reveal* yang halus, penghitung angka statistik otomatis (*count-up*), dan interaksi *hover* responsif yang dibangun menggunakan `framer-motion` (sepenuhnya mendukung preferensi `prefers-reduced-motion`).
-- **Katalog Layanan Komprehensif (`/services` & `/services/:slug`):** Mencakup 6 divisi utama percetakan & desain B2B (*Packaging Printing, Large Format Printing, Commercial Printing, Marketing Materials, Corporate Printing,* dan *Design Services*) lengkap dengan panduan material, pilihan *finishing*, MOQ, dan estimasi waktu pengerjaan dalam bahasa yang mudah dipahami.
-- **Portofolio & Studi Kasus (`/projects` & `/projects/:slug`):** Sistem *filtering* kategori interaktif dan halaman studi kasus proyek khusus yang merinci tantangan klien, spesifikasi produksi, dan hasil akhir.
-- **Interactive WhatsApp Inquiry Builder (`/contact`):** Formulir permintaan penawaran dinamis yang menyusun detail perusahaan, jenis produk, jumlah pesanan, spesifikasi, dan tenggat waktu menjadi pesan WhatsApp Business yang sudah terisi otomatis (*pre-filled*).
-- **Mobile-First & Fully Responsive:** Dioptimalkan untuk seluruh ukuran layar mulai dari desktop, tablet (`768px`–`1024px`), hingga *mobile* (`375px`+) dengan menu navigasi *drawer* seluler layar penuh.
+Global layout includes a sticky single-row navigation bar, desktop floating WhatsApp trigger, sticky mobile WhatsApp CTA bar (with safe-area inset support), and a compact footer.
 
----
+## Design System
+
+Visual tokens and scale guidelines are documented in [`DESIGN.md`](../DESIGN.md) using a **60-30-10 B2B Corporate & Offset** palette:
+
+- **60% Dominant:** Pure White (`#FFFFFF`) and Soft Slate (`#F8FAFC`) with `#E2E8F0` hairline borders.
+- **30% Brand Identity:** Deep Navy (`#0F172A`) and Navy Surface (`#1E293B`) for hero banners, primary headings, technical info cards, and footer.
+- **10% Action Accent:** Bright Orange (`#F97316`, hover `#EA580C`) reserved strictly for primary CTAs (WhatsApp / Request Quote) and active interactive controls.
+- **Typography:** `Plus Jakarta Sans` (body `#334155`, meta `#64748B`), calibrated for 100% desktop zoom (`1280px–1440px`).
 
 ## Tech Stack
 
-- **Framework:** [React.js](https://react.dev/) (via [Vite](https://vitejs.dev/))
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Routing:** [React Router DOM](https://reactrouter.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Typography:** *Plus Jakarta Sans* & *Cormorant Garamond* (Google Fonts)
+- **UI & Build:** React 19, Vite 8
+- **Routing:** React Router DOM 7
+- **Styling:** Tailwind CSS 3, PostCSS, Autoprefixer
+- **Motion:** Framer Motion 14
+- **Icons:** Lucide React
+- **Linting:** Oxlint
 
----
+## Getting Started
 
-## Struktur Proyek
+Run all commands from the `frontend/` directory:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file from `.env.example` to configure your WhatsApp number (international format without `+` or spaces):
+
+```env
+VITE_WHATSAPP_NUMBER=6281288402190
+```
+
+Available scripts (from `frontend/package.json`):
+
+```bash
+npm run dev      # Start local dev server (http://localhost:5173)
+npm run lint     # Run oxlint across the frontend codebase
+npm run build    # Build production bundle to dist/
+npm run preview  # Preview the production build locally
+```
+
+## Project Structure
 
 ```text
-CetakWoi-CompanyProfile/
-├── frontend/                   # Aplikasi utama React + Vite
-│   ├── public/                 # Aset publik statis
-│   ├── src/
-│   │   ├── assets/             # Aset gambar dan media
-│   │   ├── components/
-│   │   │   ├── common/         # Komponen UI modular (Button, CountUp, FloatingWhatsApp)
-│   │   │   ├── home/           # Section Homepage (Hero, Stats, Services, Clients, dll.)
-│   │   │   └── layout/         # Layout global (Navbar, Footer, Layout)
-│   │   ├── constants/          # Token warna dan konfigurasi navigasi
-│   │   ├── data/               # Data mock terstruktur (services, projects, clients, stats)
-│   │   ├── pages/              # Tampilan rute (Home, About, Services, Projects, Contact)
-│   │   ├── utils/              # Fungsi helper (WhatsApp deep-link generator)
-│   │   ├── App.jsx             # Konfigurasi routing aplikasi
-│   │   ├── index.css           # Global styles dan Tailwind directives
-│   │   └── main.jsx            # React DOM entry point
-│   ├── .env.example            # Template environment variable
-│   ├── index.html              # HTML entry point & import Google Fonts
-│   ├── package.json            # Dependencies dan scripts
-│   └── tailwind.config.js      # Konfigurasi custom tema Tailwind
+frontend/
+├── public/
+│   └── images/                 # Local print, product, and workshop photography
+├── src/
+│   ├── assets/                 # Static bundled assets
+│   ├── components/
+│   │   ├── common/             # Button, CountUp, FloatingWhatsApp, StickyMobileCta
+│   │   ├── home/               # Homepage sections (Hero, Categories, FeaturedProducts, WhyHere, Portfolio, OrderProcess, Testimonials, Faq, ClosingWorkshopCta)
+│   │   └── layout/             # Shared Layout, Navbar, Footer
+│   ├── constants/              # Color tokens (colors.js) and routes/company info (navigation.js)
+│   ├── data/                   # Mock catalog, project specs, and facility data (mockData.js)
+│   ├── pages/                  # Home, About, Services, ServiceDetail, Projects, ProjectDetail, Contact, NotFound
+│   ├── utils/                  # WhatsApp click-to-chat URL builder (whatsapp.js)
+│   ├── App.jsx                 # Route definitions
+│   ├── index.css               # Tailwind directives and base styles
+│   └── main.jsx                # React entry point
+├── .env.example
+├── index.html
+├── package.json
+└── tailwind.config.js
 ```
 
----
+## Pre-Launch Checklist
 
-## Getting Started (Cara Menjalankan)
+Before deploying PrintinGo to production, replace the realistic dummy data currently in the codebase with verified business data:
 
-### Prasyarat (Prerequisites)
-
-- **Node.js** (direkomendasikan versi v18 atau lebih baru)
-- **npm** atau **yarn**
-
-### Instalasi & Development Lokal
-
-1. **Clone repositori ini:**
-   ```bash
-   git clone [https://github.com/username-github-kamu/CetakWoi-CompanyProfile.git](https://github.com/username-github-kamu/CetakWoi-CompanyProfile.git)
-   cd CetakWoi-CompanyProfile/frontend
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Konfigurasi environment variables:**
-   Salin `.env.example` menjadi `.env` dan atur nomor WhatsApp Business target (gunakan format internasional tanpa tanda `+`):
-   ```bash
-   cp .env.example .env
-   ```
-   Contoh isi `.env`:
-   ```env
-   VITE_WHATSAPP_NUMBER=6281234567890
-   ```
-
-4. **Jalankan server development:**
-   ```bash
-   npm run dev
-   ```
-   Buka `http://localhost:5173` di browser Anda untuk melihat pratinjau aplikasi.
-
-### Build untuk Production
-
-Untuk menghasilkan *bundle* statis yang dioptimalkan untuk *production*:
-```bash
-npm run build
-```
-
----
-
-## Deployment (Vercel)
-
-Proyek ini dikonfigurasi sebagai aplikasi *frontend* statis murni dan sangat mudah di-*deploy* langsung ke **Vercel**:
-
-1. *Push* repositori ini ke GitHub Anda.
-2. *Import* repositori tersebut di [Vercel Dashboard](https://vercel.com/).
-3. Atur **Root Directory** ke `frontend`.
-4. Biarkan pengaturan *build* bawaan **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
-5. Tambahkan `VITE_WHATSAPP_NUMBER` di bagian **Environment Variables**, lalu klik **Deploy**.
-
----
-
-## Penyangkalan (Disclaimer)
-
-Seluruh metrik perusahaan, nama klien, studi kasus proyek, dan angka kapasitas fasilitas yang ditampilkan di dalam aplikasi ini adalah data simulasi (*mock data*) yang dibuat khusus untuk keperluan demonstrasi portofolio.
+1. **WhatsApp & Contact Info:** Set `VITE_WHATSAPP_NUMBER` in your hosting environment (and update `src/constants/navigation.js` for display phone, email, Instagram handle, and workshop address).
+2. **Pricing, MOQ & Lead Times:** Review starting IDR prices, minimum orders, and production turnaround estimates in `src/components/home/FeaturedProductsSection.jsx`, `src/pages/Services.jsx`, and `src/components/home/FaqSection.jsx`.
+3. **Portfolio & Testimonials:** Replace sample client names, project specs, and customer reviews with approved client photography and quotes.
+4. **SEO & Legal (if public launch):** Verify `<title>`, meta description, Open Graph image, favicon, `robots.txt`, and `sitemap.xml` in `index.html` and `public/`.
