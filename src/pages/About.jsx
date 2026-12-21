@@ -129,7 +129,7 @@ export const About = () => {
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src="/images/41.png"
-                    alt="Fasilitas workshop percetakan PrintingGo di Kawasan Industri Pulogadung"
+                    alt="Fasilitas workshop percetakan PrintinGo di Kawasan Industri Pulogadung"
                     fetchPriority="high"
                     className="w-full h-full object-cover object-center"
                   />
@@ -161,13 +161,13 @@ export const About = () => {
         </div>
       </section>
 
-      {/* 3. Origin Story — Kenapa PrintingGo Ada */}
+      {/* 3. Origin Story — Kenapa PrintinGo Ada */}
       <section aria-labelledby="origin-heading" className="bg-white border-b border-[#E2E8F0] py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             <div className="lg:col-span-4 space-y-1.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-                Kenapa PrintingGo Ada
+                Kenapa PrintinGo Ada
               </span>
               <h2
                 id="origin-heading"
@@ -261,7 +261,7 @@ export const About = () => {
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src="/images/1.png"
-                      alt="Mesin cetak offset 5 warna di area produksi PrintingGo"
+                      alt="Mesin cetak offset 5 warna di area produksi PrintinGo"
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
@@ -275,7 +275,7 @@ export const About = () => {
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src="/images/42.png"
-                      alt="Tim operator PrintingGo memeriksa ketajaman warna hasil cetak"
+                      alt="Tim operator PrintinGo memeriksa ketajaman warna hasil cetak"
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />

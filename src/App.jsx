@@ -11,7 +11,7 @@ import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
 /**
- * Top-Level Application Router — CetakWoi Company Profile
+ * Top-Level Application Router — PrintinGo Company Profile
  * Clean routes for all pages and detail views. Insights removed from scope.
  */
 export function App() {

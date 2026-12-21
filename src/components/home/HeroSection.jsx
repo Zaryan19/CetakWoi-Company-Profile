@@ -76,7 +76,7 @@ export const HeroSection = () => {
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <img
                   src="/images/1.png"
-                  alt="Proses produksi cetak offset dan packaging di workshop PrintingGo"
+                  alt="Proses produksi cetak offset dan packaging di workshop PrintinGo"
                   fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />

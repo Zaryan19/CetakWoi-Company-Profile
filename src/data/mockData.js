@@ -1,5 +1,5 @@
 /**
- * CetakWoi Mock Data Layer — Plain-Language Indonesian Edition
+ * PrintinGo Mock Data Layer — Plain-Language Indonesian Edition
  * Bahasa mudah dipahami orang awam, tanpa istilah teknis percetakan yang membingungkan.
  * Fokus pada hasil nyata, manfaat bisnis, dan kejelasan bagi calon pelanggan.
  */

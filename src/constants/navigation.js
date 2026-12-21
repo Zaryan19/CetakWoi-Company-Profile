@@ -24,14 +24,14 @@ export const SERVICE_CATEGORIES = [
 ];
 
 export const COMPANY_INFO = {
-  name: 'PrintingGo',
+  name: 'PrintinGo',
   city: 'Jakarta Timur',
   tagline: 'Workshop Percetakan Packaging, Brosur & Kebutuhan Promosi',
   address: 'Kawasan Industri Pulogadung, Jl. Pulo Ayang No. 12, Jakarta Timur 13930',
   phone: '+62 21 555-0199',
   whatsappDisplay: '+62 812-8840-2190',
-  email: 'business@printinggo.com',
-  instagram: '@printinggo.id',
+  email: 'business@printingo.com',
+  instagram: '@printingo.id',
   workingHours: 'Senin–Jumat 08.30–17.30 WIB, Sabtu 08.30–13.00 WIB',
   operatingArea: 'Jabodetabek & seluruh Indonesia',
 };

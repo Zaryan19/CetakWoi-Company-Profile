@@ -1,91 +1,103 @@
-# PrintinGo
+# PrintinGo — Website Profil Perusahaan Percetakan B2B
 
-Multi-page B2B commercial printing company profile website built with React, Vite, and Tailwind CSS. Designed for business buyers, procurement teams, and UMKM owners to browse print categories, inspect specifications and starting prices, view completed print work, and request quotes via WhatsApp.
+---
 
-## Pages & Core Features
+## Bagian 1: Penjelasan untuk Orang Awam (Non-Teknis)
 
-| Route | Page | Highlights |
-| --- | --- | --- |
-| `/` | **Home** | Navy hero with real workshop photography, 5 print need categories, 6 featured products with specs/MOQ/starting IDR prices, workshop QC highlights, 4 portfolio samples, 4-step WhatsApp order workflow, B2B/individual testimonials, interactive FAQ accordion, and closing workshop CTA. |
-| `/about` | **About Us** | Workshop overview, operational facts, origin story, 4 practical working standards (including 2×24h complaint guarantee), and offset/digital production capabilities. |
-| `/services` | **Services** | Category-filterable catalog (`?category=` synced with URL) covering Packaging & Label, Promosi Usaha, Kantor & Sekolah, Event & Display, and Undangan & Personal, plus print file guidelines and `/services/:slug` detail pages. |
-| `/projects` | **Our Projects** | Filterable portfolio grid with production specs (quantity, paper gsm, finishing, turnaround time) and `/projects/:slug` case study views. |
-| `/contact` | **Contact Us** | Fast-track WhatsApp Admin card, interactive quote form with validation/loading/success states (pre-fills WhatsApp message), workshop address, operating hours, and embedded map. |
+### 1. Apa Itu PrintinGo?
+**PrintinGo** adalah website profil perusahaan (*company profile*) untuk jasa percetakan bisnis (B2B) yang melayani pembuatan kemasan produk, brosur, stiker label, banner, kalender, hingga perlengkapan kantor.
 
-Global layout includes a sticky single-row navigation bar, desktop floating WhatsApp trigger, sticky mobile WhatsApp CTA bar (with safe-area inset support), and a compact footer.
+Website ini dibuat agar pemilik usaha, tim pengadaan (*procurement*), atau panitia acara bisa langsung melihat pilihan produk cetak, mengecek perkiraan harga mulai dan contoh hasil produksi asli, lalu menanyakan hitungan harga lewat WhatsApp tanpa proses yang berbelit.
 
-## Design System
+### 2. Apa Saja yang Ada di Website Ini?
+Website ini terdiri dari **5 halaman utama** yang bisa dibuka langsung dari menu di bagian atas:
 
-Visual tokens and scale guidelines are documented in [`DESIGN.md`](../DESIGN.md) using a **60-30-10 B2B Corporate & Offset** palette:
+- **Home (`/`):** Halaman depan yang merangkum kebutuhan cetak paling umum, 6 produk yang paling sering dipesan lengkap dengan perkiraan harga mulai, alasan cetak di workshop sendiri, contoh hasil produksi, cara order, ulasan pelanggan, dan daftar pertanyaan yang sering ditanyakan (FAQ).
+- **About Us (`/about`):** Cerita singkat kenapa PrintinGo berdiri, fakta kapasitas operasional, 4 standar kerja (termasuk pengecekan file sebelum cetak dan garansi komplain 2×24 jam), serta gambaran mesin dan workshop produksi.
+- **Services (`/services`):** Daftar lengkap kategori produk cetak (*Packaging & Label, Promosi Usaha, Kantor & Sekolah, Event & Display, Undangan & Personal*) lengkap dengan info bahan, minimal order, estimasi waktu pengerjaan, panduan format file cetak, serta halaman detail per layanan.
+- **Our Projects (`/projects`):** Galeri contoh hasil cetak asli yang bisa disaring berdasarkan jenis produknya (*Packaging, Promosi, Stiker & Label, Kalender & Kantor, Event*), lengkap dengan jumlah pesanan, bahan, finishing, dan lama pengerjaan.
+- **Contact Us (`/contact`):** Jalur cepat chat admin via WhatsApp, formulir permintaan harga yang otomatis menyusun draf pesan WhatsApp, alamat lengkap workshop di Pulogadung, jam operasional, dan peta lokasi.
 
-- **60% Dominant:** Pure White (`#FFFFFF`) and Soft Slate (`#F8FAFC`) with `#E2E8F0` hairline borders.
-- **30% Brand Identity:** Deep Navy (`#0F172A`) and Navy Surface (`#1E293B`) for hero banners, primary headings, technical info cards, and footer.
-- **10% Action Accent:** Bright Orange (`#F97316`, hover `#EA580C`) reserved strictly for primary CTAs (WhatsApp / Request Quote) and active interactive controls.
-- **Typography:** `Plus Jakarta Sans` (body `#334155`, meta `#64748B`), calibrated for 100% desktop zoom (`1280px–1440px`).
+### 3. Alur Penggunaan bagi Calon Klien
+1. **Pilih kebutuhan cetak:** Buka halaman **Home** atau **Services** untuk melihat produk, pilihan bahan, minimal order, dan estimasi waktu.
+2. **Cek contoh hasil cetak:** Buka **Our Projects** untuk melihat dokumentasi hasil produksi asli dan spesifikasi pengerjaan sebelumnya.
+3. **Kirim spesifikasi lewat WhatsApp atau Form:** Klik tombol oranye **Tanya Harga via WhatsApp** atau isi formulir di halaman **Contact Us** (sebutkan produk, jumlah, ukuran, dan target tanggal).
+4. **Terima pengecekan file & penawaran:** Tim admin memeriksa file desain (atau membantu opsi desain jika belum punya) lalu mengirimkan rincian harga sebelum produksi dimulai.
 
-## Tech Stack
+---
 
-- **UI & Build:** React 19, Vite 8
+## Bagian 2: Dokumentasi Teknis (Untuk Developer)
+
+### 1. Tech Stack
+Seluruh library di bawah ini sesuai dengan isi `frontend/package.json`:
+
+- **Framework & Build Tool:** React 19, Vite 8
 - **Routing:** React Router DOM 7
 - **Styling:** Tailwind CSS 3, PostCSS, Autoprefixer
-- **Motion:** Framer Motion 14
-- **Icons:** Lucide React
-- **Linting:** Oxlint
+- **Animasi:** Framer Motion 14
+- **Ikon:** Lucide React
+- **Linter:** Oxlint
 
-## Getting Started
+### 2. Design System
+Aturan visual lengkap terdokumentasi di [`DESIGN.md`](../DESIGN.md) menggunakan skema warna **60-30-10 B2B Korporat & Offset**:
 
-Run all commands from the `frontend/` directory:
+- **60% Dominan:** Putih Bersih (`#FFFFFF`) dan Abu Muda (`#F8FAFC`) dengan garis pemisah tipis (`#E2E8F0`).
+- **30% Identitas Brand:** Biru Navy Gelap (`#0F172A`) dan Navy Surface (`#1E293B`) untuk banner hero, heading utama, kartu info teknis, dan footer.
+- **10% Aksen Aksi:** Oranye Terang (`#F97316`, hover `#EA580C`) dikunci **khusus** untuk tombol CTA utama (WhatsApp / permintaan harga) dan penanda interaktif aktif.
+- **Tipografi & Skala:** `Plus Jakarta Sans` (teks paragraf `#334155`, teks meta `#64748B`), diatur proporsional untuk 100% zoom desktop (`1280px–1440px`) dengan kontainer `max-w-6xl`.
+
+### 3. Struktur Proyek
+
+```text
+frontend/
+├── public/
+│   └── images/                 # Foto asli workshop, produk, dan dokumentasi hasil cetak
+├── src/
+│   ├── assets/                 # Aset statis yang di-bundle oleh Vite
+│   ├── components/
+│   │   ├── common/             # Komponen bersama (Button, CountUp, FloatingWhatsApp, StickyMobileCta)
+│   │   ├── home/               # Seksi Homepage (Hero, Categories, FeaturedProducts, WhyHere, Portfolio, OrderProcess, Testimonials, Faq, ClosingWorkshopCta)
+│   │   └── layout/             # Layout global (Layout, Navbar, Footer)
+│   ├── constants/              # Token warna (colors.js) & data navigasi/kontak (navigation.js)
+│   ├── data/                   # Data katalog, studi kasus, dan spesifikasi fasilitas (mockData.js)
+│   ├── pages/                  # Halaman rute (Home, About, Services, ServiceDetail, Projects, ProjectDetail, Contact, NotFound)
+│   ├── utils/                  # Generator tautan WhatsApp pre-filled (whatsapp.js)
+│   ├── App.jsx                 # Konfigurasi React Router
+│   ├── index.css               # Directive Tailwind & utilitas CSS global
+│   └── main.jsx                # Entry point React DOM
+├── .env.example                # Contoh variabel lingkungan
+├── index.html                  # Entry point HTML & metadata dasar
+├── package.json                # Daftar dependensi dan script
+└── tailwind.config.js          # Konfigurasi tema Tailwind
+```
+
+### 4. Cara Menjalankan di Lokal (Getting Started)
+Pastikan **Node.js** (disarankan v18+) sudah terpasang, lalu jalankan perintah dari dalam folder `frontend/`:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create a `.env` file from `.env.example` to configure your WhatsApp number (international format without `+` or spaces):
+Buat file `.env` dari `.env.example` untuk mengatur nomor WhatsApp tujuan (format internasional tanpa tanda `+` atau spasi):
 
 ```env
 VITE_WHATSAPP_NUMBER=6281288402190
 ```
 
-Available scripts (from `frontend/package.json`):
+Perintah yang tersedia di `frontend/package.json`:
 
 ```bash
-npm run dev      # Start local dev server (http://localhost:5173)
-npm run lint     # Run oxlint across the frontend codebase
-npm run build    # Build production bundle to dist/
-npm run preview  # Preview the production build locally
+npm run dev      # Menjalankan server development lokal (http://localhost:5173)
+npm run lint     # Menjalankan pemeriksaan kode dengan oxlint
+npm run build    # Membangun bundle production ke folder dist/
+npm run preview  # Melihat pratinjau hasil build production secara lokal
 ```
 
-## Project Structure
+### 5. Catatan Sebelum Rilis (Pre-Launch)
+Sebelum melakukan *deploy* ke publik, pastikan hal-hal berikut sudah diganti dengan data asli usaha:
 
-```text
-frontend/
-├── public/
-│   └── images/                 # Local print, product, and workshop photography
-├── src/
-│   ├── assets/                 # Static bundled assets
-│   ├── components/
-│   │   ├── common/             # Button, CountUp, FloatingWhatsApp, StickyMobileCta
-│   │   ├── home/               # Homepage sections (Hero, Categories, FeaturedProducts, WhyHere, Portfolio, OrderProcess, Testimonials, Faq, ClosingWorkshopCta)
-│   │   └── layout/             # Shared Layout, Navbar, Footer
-│   ├── constants/              # Color tokens (colors.js) and routes/company info (navigation.js)
-│   ├── data/                   # Mock catalog, project specs, and facility data (mockData.js)
-│   ├── pages/                  # Home, About, Services, ServiceDetail, Projects, ProjectDetail, Contact, NotFound
-│   ├── utils/                  # WhatsApp click-to-chat URL builder (whatsapp.js)
-│   ├── App.jsx                 # Route definitions
-│   ├── index.css               # Tailwind directives and base styles
-│   └── main.jsx                # React entry point
-├── .env.example
-├── index.html
-├── package.json
-└── tailwind.config.js
-```
-
-## Pre-Launch Checklist
-
-Before deploying PrintinGo to production, replace the realistic dummy data currently in the codebase with verified business data:
-
-1. **WhatsApp & Contact Info:** Set `VITE_WHATSAPP_NUMBER` in your hosting environment (and update `src/constants/navigation.js` for display phone, email, Instagram handle, and workshop address).
-2. **Pricing, MOQ & Lead Times:** Review starting IDR prices, minimum orders, and production turnaround estimates in `src/components/home/FeaturedProductsSection.jsx`, `src/pages/Services.jsx`, and `src/components/home/FaqSection.jsx`.
-3. **Portfolio & Testimonials:** Replace sample client names, project specs, and customer reviews with approved client photography and quotes.
-4. **SEO & Legal (if public launch):** Verify `<title>`, meta description, Open Graph image, favicon, `robots.txt`, and `sitemap.xml` in `index.html` and `public/`.
+1. **Kontak & WhatsApp:** Isi `VITE_WHATSAPP_NUMBER` di environment variable hosting, lalu perbarui nomor tampilan, email, akun Instagram, jam operasional, dan alamat workshop di `frontend/src/constants/navigation.js`.
+2. **Harga Mulai, MOQ & Estimasi:** Perbarui angka dummy harga IDR, minimal order, dan estimasi hari kerja di `FeaturedProductsSection.jsx`, `Services.jsx`, dan `FaqSection.jsx`.
+3. **Portofolio & Testimoni:** Ganti nama usaha/klien sampel, spesifikasi proyek, dan kutipan testimoni dengan dokumentasi serta izin klien asli.
+4. **SEO & Metadata:** Periksa `<title>`, `<meta name="description">`, favicon, Open Graph image, `robots.txt`, dan `sitemap.xml` pada `frontend/index.html` dan `frontend/public/`.

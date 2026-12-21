@@ -1,5 +1,5 @@
 /**
- * PrintingGo Brand Color Palette — 60-30-10 B2B Corporate & Offset System
+ * PrintinGo Brand Color Palette — 60-30-10 B2B Corporate & Offset System
  * 60% Dominant: #FFFFFF / #F8FAFC | 30% Brand Navy: #0F172A | 10% CTA Accent: #F97316
  */
 export const COLORS = {
