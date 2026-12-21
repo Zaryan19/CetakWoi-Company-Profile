@@ -1,104 +1,80 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const STEPS = [
+const ORDER_STEPS = [
   {
     number: '01',
-    title: 'Konsultasi & Tanya Kebutuhan',
+    title: 'Konsultasi Kebutuhan',
     description:
-      'Ceritakan barang apa yang ingin Anda cetak, berapa jumlahnya, dan kapan akan dipakai. Tim kami bantu carikan bahan yang pas dan estimasi biayanya.',
+      'Sampaikan jenis produk, jumlah pesanan, dan jadwal pemakaian yang dibutuhkan.',
   },
   {
     number: '02',
-    title: 'Pemeriksaan File Desain',
+    title: 'Diskusi Desain dan Spesifikasi',
     description:
-      'Kirimkan file desain Anda. Tim desainer kami bantu cek apakah gambarnya sudah tajam, ukurannya pas, dan tidak ada teks yang terpotong saat dicetak.',
+      'Tim kami memeriksa file desain serta merekomendasikan bahan, ukuran, dan finishing.',
   },
   {
     number: '03',
-    title: 'Persetujuan Contoh (Proofing)',
+    title: 'Penawaran Harga',
     description:
-      'Kami berikan contoh tampilan visual atau simulasi bentuk agar Anda bisa memastikan warna dan tulisan sudah 100% sesuai sebelum diproduksi banyak.',
+      'Anda menerima rincian biaya dan estimasi waktu pengerjaan secara jelas sebelum produksi.',
   },
   {
     number: '04',
-    title: 'Proses Cetak di Pabrik',
+    title: 'Proses Produksi',
     description:
-      'Setelah disetujui, pesanan langsung dicetak di pabrik kami menggunakan mesin modern berkecepatan tinggi oleh tim operator berpengalaman.',
+      'Setelah spesifikasi dan contoh disetujui, pesanan dicetak dan diproses di workshop kami.',
   },
   {
     number: '05',
-    title: 'Pengecekan Kerapian Hasil',
+    title: 'Penyelesaian dan Pengiriman',
     description:
-      'Setiap tumpukan hasil cetak diperiksa teliti: warna tidak belang, lipatan lurus rapi, dan lem kuat sebelum dibungkus rapi anti air.',
-  },
-  {
-    number: '06',
-    title: 'Pengemasan & Siap Kirim',
-    description:
-      'Barang dipak aman menggunakan kardus pelindung dan dikirim langsung ke alamat kantor, toko, atau gudang Anda sesuai jadwal yang dijanjikan.',
+      'Hasil cetak dicek kerapiannya, dipacking aman, lalu dikirim ke alamat kantor atau gudang Anda.',
   },
 ];
 
-/**
- * Production Workflow — Plain Language Edition
- * 6 simple steps explaining how CetakWoi works with clients from start to finish.
- */
 export const ProcessSection = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-white text-[#1A1A1A] py-16 sm:py-24 lg:py-36 border-b border-[#E4E4E7]">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl mb-12 sm:mb-16 pb-6 sm:pb-8 border-b border-[#E4E4E7]"
-        >
-          <span className="text-xs font-mono tracking-[0.15em] uppercase text-[#52525B] block mb-2 sm:mb-3">
-            / 06 — ALUR PENGERJAAN
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#1A1A1A]">
-            6 Langkah Mudah Cetak di PrintingGo.
-          </h2>
-          <p className="text-sm sm:text-base font-light text-[#52525B] mt-3 sm:mt-4 leading-relaxed max-w-xl">
-            Proses kerja transparan dan jelas dari konsultasi awal hingga barang sampai di tempat Anda tanpa ribet.
-          </p>
-        </motion.div>
+    <section aria-labelledby="process-heading" className="bg-white text-[#1A1A1A] border-b border-[#E4E4E7] py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* 6-Step Hairline Ledger */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-12 gap-y-8 sm:gap-y-12">
-          {STEPS.map((step, idx) => (
-            <motion.div
+        <div className="max-w-2xl mb-8 space-y-1.5">
+          <span className="text-xs font-medium uppercase tracking-wider text-[#114576]">
+            Cara Pemesanan
+          </span>
+          <h2
+            id="process-heading"
+            className="text-2xl sm:text-[1.75rem] lg:text-[2rem] font-bold tracking-[-0.02em] leading-[1.18] text-[#1A1A1A]"
+          >
+            Alur pemesanan dari konsultasi hingga pengiriman.
+          </h2>
+        </div>
+
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {ORDER_STEPS.map((step, idx) => (
+            <motion.li
               key={step.number}
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-20px' }}
-              transition={{
-                duration: 0.45,
-                delay: shouldReduceMotion ? 0 : idx * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="group border-t border-[#E4E4E7] pt-6 flex flex-col justify-between transition-colors duration-200 hover:border-[#1A1A1A]"
+              transition={{ duration: 0.35, delay: shouldReduceMotion ? 0 : idx * 0.04 }}
+              className="border-t-2 border-[#E4E4E7] hover:border-[#1A1A1A] transition-colors pt-4 space-y-2"
             >
-              <div>
-                <span className="text-xs font-mono text-[#52525B] tracking-widest block mb-4 transition-colors group-hover:text-[#1A1A1A]">
-                  /{step.number}
-                </span>
-                <h3 className="text-xl font-bold tracking-tight text-[#1A1A1A] mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-sm font-light text-[#52525B] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
+              <span className="text-xs font-mono font-semibold text-[#114576]">
+                {step.number}
+              </span>
+              <h3 className="text-sm font-bold text-[#1A1A1A] leading-snug">
+                {step.title}
+              </h3>
+              <p className="text-xs text-[#52525B] leading-relaxed">
+                {step.description}
+              </p>
+            </motion.li>
           ))}
-        </div>
+        </ol>
 
       </div>
     </section>

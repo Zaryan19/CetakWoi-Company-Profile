@@ -15,11 +15,11 @@ export const FloatingWhatsApp = ({
   return (
     <aside
       aria-label="Konsultasi WhatsApp"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-3 select-none"
+      className="hidden md:flex fixed bottom-5 right-5 z-40 items-center gap-2.5 select-none"
     >
       {/* Contextual hint bubble */}
       {showTooltip && (
-        <div className="hidden sm:flex items-center gap-2 bg-white text-[#1A1A1A] text-xs py-2 px-3.5 rounded-[4px] border border-[#E4E4E7] shadow-sm">
+        <div className="flex items-center gap-2 bg-white text-[#1A1A1A] text-xs py-2 px-3 rounded-[4px] border border-[#E4E4E7] shadow-sm">
           <span>Konsultasi Cepat via WhatsApp</span>
           <button
             type="button"
@@ -37,16 +37,10 @@ export const FloatingWhatsApp = ({
         target="_blank"
         rel="noopener noreferrer"
         onMouseEnter={() => setShowTooltip(true)}
-        className="group relative flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-md hover:scale-105 active:scale-95 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2 focus:ring-offset-white"
+        className="group relative flex items-center justify-center w-12 h-12 bg-[#1A1A1A] text-white rounded-full border border-[#1A1A1A] shadow-sm hover:bg-[#114576] hover:border-[#114576] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2 focus:ring-offset-white"
         aria-label="Chat WhatsApp dengan tim PrintingGo"
       >
-        <MessageCircle className="w-7 h-7 fill-current" />
-        
-        {/* Active ping indicator */}
-        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white"></span>
-        </span>
+        <MessageCircle className="w-5 h-5" />
       </a>
     </aside>
   );

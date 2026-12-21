@@ -30,6 +30,26 @@
   input, select, textarea {
     font-size: 16px;
   }
+
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+/* Guard hover-only visual shifts on touch devices */
+@media (hover: none) {
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+/* Hide horizontal scrollbar for mobile filter pills */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Minimal hairline scrollbar for Light Editorial aesthetic */

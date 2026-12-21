@@ -3,10 +3,10 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingWhatsApp from '../common/FloatingWhatsApp';
+import StickyMobileCta from '../common/StickyMobileCta';
 
 /**
  * Global App Layout Wrapper — Light Editorial Theme
- * Assembles sticky Navbar, dynamic Page outlet, Floating WA button, and Footer on crisp white.
  */
 export const Layout = () => {
   const { pathname } = useLocation();
@@ -17,7 +17,7 @@ export const Layout = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A] overflow-x-hidden">
+    <div className="min-h-dvh flex flex-col bg-white text-[#1A1A1A] overflow-x-hidden">
       <Navbar />
       
       <main className="flex-1 w-full overflow-x-hidden" id="main-content">
@@ -25,6 +25,7 @@ export const Layout = () => {
       </main>
 
       <FloatingWhatsApp />
+      <StickyMobileCta />
       <Footer />
     </div>
   );
