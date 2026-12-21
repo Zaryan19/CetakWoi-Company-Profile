@@ -2,7 +2,7 @@
 
 ---
 
-## Bagian 1: Penjelasan untuk Orang Awam (Non-Teknis)
+## Bagian 1: Non-Teknis
 
 ### 1. Apa Itu PrintinGo?
 **PrintinGo** adalah website profil perusahaan (*company profile*) untuk jasa percetakan bisnis (B2B) yang melayani pembuatan kemasan produk, brosur, stiker label, banner, kalender, hingga perlengkapan kantor.
@@ -26,7 +26,7 @@ Website ini terdiri dari **5 halaman utama** yang bisa dibuka langsung dari menu
 
 ---
 
-## Bagian 2: Dokumentasi Teknis (Untuk Developer)
+## Bagian 2: Dokumentasi Teknis 
 
 ### 1. Tech Stack
 Seluruh library di bawah ini sesuai dengan isi `frontend/package.json`:
